@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -9,13 +10,13 @@ export class ApiService {
 
   constructor(private http: HttpClient){}
 
-  private server:String = 'http://localhost:3000/api';
-
+  private server:String = environment.serverUrl;
+  private tokenName:string = environment.tokenName;
 
   tokenHeader(){
     return {
       headers: {
-        Authorization: `Bearer ${sessionStorage.getItem('TM2026')}`
+        Authorization: `Bearer ${sessionStorage.getItem(this.tokenName)}`
       }
     };
   }
