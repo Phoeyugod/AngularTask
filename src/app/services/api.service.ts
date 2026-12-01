@@ -11,7 +11,7 @@ export class ApiService {
   constructor(private http: HttpClient){}
 
   private server:String = environment.serverUrl;
-  private tokenName:string = environment.tokenName;
+  private tokenName = environment.tokenName;
 
   tokenHeader(){
     return {
