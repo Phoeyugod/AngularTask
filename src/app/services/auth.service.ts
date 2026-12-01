@@ -1,0 +1,64 @@
+import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+
+  private tokenName = 'TM2026';
+
+  private isLoggedIn = new BehaviorSubject<boolean>(
+    this.hasToken()
+  );
+
+  isLoggedIn$ = this.isLoggedIn.asObservable();
+
+  hasToken(): boolean {
+    const session = sessionStorage.getItem(this.tokenName);
+    if (session) {
+      console.log('Token found in sessionStorage:', session);
+      return true;
+    }
+    const local = localStorage.getItem(this.tokenName);
+    if (local) {
+      sessionStorage.setItem(this.tokenName, local);
+      console.log('Token found in localStorage and moved to sessionStorage:', local);
+      return true;
+    }
+    return false;
+  }
+
+
+  login(token: string): void {
+    sessionStorage.setItem(this.tokenName, token);
+    this.isLoggedIn.next(true);
+  }
+
+  logout(): void {
+    sessionStorage.removeItem(this.tokenName);
+    localStorage.removeItem(this.tokenName);
+    this.isLoggedIn.next(false);
+  }
+
+  getToken(): string | null {
+    return sessionStorage.getItem(this.tokenName);
+  }
+
+  storeUser(token: string) {
+    localStorage.setItem(this.tokenName, token);
+  }
+  loggedUser(token: string){
+     if (token) {
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const decodedData = atob(base64);
+      const jsonPayload = new TextDecoder('utf-8').decode(
+        new Uint8Array(decodedData.split('').map(char => char.charCodeAt(0)))
+      );
+ 
+      return JSON.parse(jsonPayload);
+    }
+    return null;
+  }
+}

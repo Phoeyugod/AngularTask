@@ -1,0 +1,68 @@
+
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container">
+
+    <a class="navbar-brand" routerLink="/home">
+      <i class="bi bi-check2-circle"></i>
+      TaskManager
+
+      @if (isLoggedIn) {
+        <span class="badge bg-success">Logged in {{ loggedUser }}</span>
+      } @else {
+        <span class="badge bg-danger">Not logged in</span>
+      }
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+
+        @if (!isLoggedIn) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/login" routerLinkActive="active">
+              <i class="bi bi-box-arrow-in-right"></i> Login
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/registration" routerLinkActive="active">
+              <i class="bi bi-person-plus"></i> Registration
+            </a>
+          </li>
+        } @else {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/tasks" routerLinkActive="active">
+              <i class="bi bi-list-task"></i> My tasks
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/profile" routerLinkActive="active">
+              <i class="bi bi-person-circle"></i> My profile
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link logout-link" routerLink="/logout" routerLinkActive="active">
+              <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+          </li>
+        }
+        
+
+      </ul>
+    </div>
+
+  </div>
+</nav>

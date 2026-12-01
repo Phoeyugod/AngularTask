@@ -1,0 +1,18 @@
+<div class="col-lg-6 offset-lg-3">
+
+  <h3>Login</h3>
+  <hr>
+
+  <div class="form-floating mb-3">
+    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" [(ngModel)]="user.email" name="email">
+    <label for="floatingInput">Email address</label>
+  </div>
+
+  <div class="form-floating mb-3">
+    <input type="password" class="form-control" id="floatingPassword" placeholder="Password" [(ngModel)]="user.password" name="password">
+    <label for="floatingPassword">Password</label>
+  </div>
+
+  <button class="btn btn-primary" (click)="login()">Login</button>
+
+</div>
