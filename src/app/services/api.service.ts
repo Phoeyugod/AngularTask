@@ -13,13 +13,17 @@ export class ApiService {
   private server:String = environment.serverUrl;
   private tokenName = environment.tokenName;
 
-  tokenHeader(){
-    return {
-      headers: {
-        Authorization: `Bearer ${sessionStorage.getItem(this.tokenName)}`
-      }
-    };
-  }
+tokenHeader() {
+  const token = sessionStorage.getItem(this.tokenName);
+
+  console.log('Stored token:', token);
+
+  return {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  };
+}
 
   // public routes
 
@@ -41,18 +45,31 @@ export class ApiService {
 
   // private routes
 
-  selectAll(table: string){
-    return this.http.get(`${this.server}/${table}`, this.tokenHeader());
-  }
+selectAll(table: string) {
+  return this.http.get(
+    `${this.server}/${table}`,
+    this.tokenHeader()
+  );
+}
 
-  select(){}
+  
+  select(table: string, id: string){
+  return this.http.get(`${this.server}/${table}/${id}`, this.tokenHeader());
+}
 
-  insert(){}
+insert(table: string, data: any){
+  return this.http.post(`${this.server}/${table}`, data, this.tokenHeader());
+}
 
-  update(){}
+update(table: string, id: string, data: any){
+  return this.http.patch(`${this.server}/${table}/${id}`, data, this.tokenHeader());
+}
 
-  delete(){}
+delete(table: string, id: string){
+  return this.http.delete(`${this.server}/${table}/${id}`, this.tokenHeader());
+}
 
-  deleteAll(){}
-
+deleteAll(table: string){
+  return this.http.delete(`${this.server}/${table}`, this.tokenHeader());
+}
 }

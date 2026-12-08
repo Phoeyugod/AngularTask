@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.card {
+  border-radius: 16px;
+}
+
+.form-control {
+  border-radius: 9px;
+  padding: 11px 14px;
+  border: 1px solid #dee2e6;
+  transition: all 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: #86a8ff;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+.form-label {
+  font-size: 14px;
+  color: #343a40;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.btn {
+  border-radius: 8px;
+}

@@ -1,0 +1,45 @@
+
+.container {
+  max-width: 1200px;
+}
+
+.card {
+  overflow: hidden;
+}
+
+.table {
+  min-width: 850px;
+}
+
+.table thead th {
+  padding: 16px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+}
+
+.table tbody td {
+  padding: 16px 20px;
+}
+
+.table-hover tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.badge {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.btn {
+  border-radius: 7px;
+  transition: 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}

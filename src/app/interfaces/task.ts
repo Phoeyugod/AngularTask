@@ -1,4 +1,4 @@
-export interface Task {
+export interface TaskItem {
   id: number;
   userId: number;
   title: string;

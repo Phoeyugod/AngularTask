@@ -1,8 +1,8 @@
-<div class="py-5">
+<h3>My Tasks</h3>
 
-  <h3>My Tasks</h3>
-  <hr>
-
-  
-
-  </div>
+<app-taskslist
+  [tasks]="tasks"
+  (taskAdded)="addTask($event)"
+  (taskEdited)="editTask($event)"
+  (taskDeleted)="deleteTask($event)"
+  ></app-taskslist>

@@ -1,1 +1,126 @@
-<p>taskslist works!</p>
+
+<div class="container mt-4">
+
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">My Tasks</h2>
+      <p class="text-muted mb-0">Manage your daily tasks</p>
+    </div>
+
+  </div>
+
+ 
+  <h5 class="fw-bold mb-3">Summary</h5>
+
+  <div class="row g-3 mb-4">
+
+   
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="card summary-card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <p class="text-muted mb-1">Total Tasks</p>
+              <h3 class="fw-bold mb-0">{{ tasks.length }}</h3>
+            </div>
+            <div class="summary-icon total-icon">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="fw-bold mb-0">All Tasks</h5>
+
+  <button class="btn btn-primary px-4" (click)="addTask()">
+    <i class="bi bi-plus-lg"></i> Add Task
+  </button>
+</div>
+  <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+    <div class="table-responsive">
+
+      <table class="table table-striped table-hover align-middle mb-0">
+
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Task Name</th>
+            <th>Task Description</th>
+            <th>Deadline</th>
+            <th>Task Status</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let task of tasks; let i = index">
+
+           
+            <td>
+              <span class="fw-semibold">{{ i + 1 }}.</span>
+            </td>
+
+            <td class="fw-semibold">
+              {{ task.title }}
+            </td>
+
+            <td>
+              {{ task.description }}
+            </td>
+
+            <td>
+              {{ task.deadline | date:'yyyy. MM. dd.' }}
+            </td>
+
+            <!-- Status -->
+            <td>
+              <span
+                class="badge rounded-pill"
+                [ngClass]="task.completed
+                  ? 'bg-success'
+                  : 'bg-warning text-dark'">
+
+                {{ task.completed ? 'Completed' : 'Pending' }}
+
+              </span>
+            </td>
+
+            <!-- Actions -->
+            <td class="text-end">
+
+              <button
+                class="btn btn-sm btn-outline-primary me-2"
+                (click)="editTask(task)">
+                Edit
+              </button>
+
+              <button
+                class="btn btn-sm btn-outline-danger"
+                (click)="deleteTask(task)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="tasks.length === 0">
+            <td colspan="6" class="text-center text-muted py-5">
+              No tasks found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+  </div>
+
+</div>
